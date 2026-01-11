@@ -1,22 +1,15 @@
--- RyanSkull's Script Loader (Multi + Minimize)
--- Executor LocalScript
-
--- Services
 local UserInputService = game:GetService("UserInputService")
 local CoreGui = game:GetService("CoreGui")
 
--- Cleanup
 if CoreGui:FindFirstChild("RyanSkullLoader") then
     CoreGui.RyanSkullLoader:Destroy()
 end
 
--- ScreenGui
 local gui = Instance.new("ScreenGui")
 gui.Name = "RyanSkullLoader"
 gui.ResetOnSpawn = false
 gui.Parent = CoreGui
 
--- Main Frame
 local main = Instance.new("Frame")
 main.Size = UDim2.new(0, 420, 0, 190)
 main.Position = UDim2.new(0.5, -210, 0.4, 0)
@@ -28,7 +21,6 @@ Instance.new("UICorner", main).CornerRadius = UDim.new(0, 10)
 local expandedSize = main.Size
 local minimized = false
 
--- Title Bar
 local titleBar = Instance.new("Frame")
 titleBar.Size = UDim2.new(1, 0, 0, 40)
 titleBar.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
@@ -36,7 +28,6 @@ titleBar.BorderSizePixel = 0
 titleBar.Parent = main
 Instance.new("UICorner", titleBar).CornerRadius = UDim.new(0, 10)
 
--- Title Text
 local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, -70, 1, 0)
 title.Position = UDim2.new(0, 10, 0, 0)
@@ -48,7 +39,6 @@ title.Font = Enum.Font.GothamBold
 title.TextXAlignment = Enum.TextXAlignment.Left
 title.Parent = titleBar
 
--- Minimize Button
 local minimize = Instance.new("TextButton")
 minimize.Size = UDim2.new(0, 30, 0, 24)
 minimize.Position = UDim2.new(1, -40, 0.5, -12)
@@ -61,7 +51,6 @@ minimize.BorderSizePixel = 0
 minimize.Parent = titleBar
 Instance.new("UICorner", minimize).CornerRadius = UDim.new(0, 6)
 
--- Container
 local container = Instance.new("Frame")
 container.Size = UDim2.new(1, -20, 1, -60)
 container.Position = UDim2.new(0, 10, 0, 50)
@@ -72,7 +61,6 @@ local layout = Instance.new("UIListLayout")
 layout.Padding = UDim.new(0, 10)
 layout.Parent = container
 
--- Minimize Logic
 minimize.MouseButton1Click:Connect(function()
     minimized = not minimized
 
@@ -88,10 +76,8 @@ minimize.MouseButton1Click:Connect(function()
     end
 end)
 
--- Script counter
 local remaining = 0
 
--- Create Script Row
 local function createRow(text, url)
     remaining += 1
 
@@ -147,7 +133,6 @@ local function createRow(text, url)
     end)
 end
 
--- Scripts
 createRow(
     "AP Spammer - 🟢Undetected🟢",
     "https://raw.githubusercontent.com/RyanSkull-cool/Undetected-Admin-Spammer-for-SAB-Roblox/main/ap-spammer.lua"
@@ -158,7 +143,6 @@ createRow(
     "https://raw.githubusercontent.com/RyanSkull-cool/Undetected-Xray-for-SAB-Roblox/main/xraysab.lua"
 )
 
--- Dragging
 local dragging, dragStart, startPos
 
 titleBar.InputBegan:Connect(function(input)
@@ -185,3 +169,4 @@ UserInputService.InputChanged:Connect(function(input)
         )
     end
 end)
+
